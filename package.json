@@ -19,19 +19,17 @@
     "fix": "biome check --write",
     "test": "TZ=Greenwich vitest"
   },
-  "packageManager": "bun@1.2.9",
+  "packageManager": "bun@1.5.0",
   "type": "module",
   "//devDependencies": {
     "@biomejs/biome": "code formatter and linter",
     "@solidjs/testing-library": "test solid components (only used for App.jsx component)",
+    "@tailwindcss/vite": "allows vite to process tailwind css",
     "@types/mapbox__polyline": "types for mapbox elements",
     "@vite-pwa/assets-generator": "generate PWA assets during build",
     "@vitest/browser-playwright": "run vitest suite in browser using playwright",
-    "autoprefixer": "adds css vendor prefixes automatically",
-    "jsdom": "js implementation of the dom (used in testing env which we don't really make use of)",
     "lefthook": "git hooks manager for pre-commit",
     "playwright": "take screenshots to post on PRs",
-    "postcss": "transforms css with js; autoprefixer and tailwind get plugged into this",
     "solid-devtools": "visualize reactivity graph (consider if necessary)",
     "tailwindcss": "css framework",
     "typescript": "js with types",
@@ -42,28 +40,26 @@
     "wrangler": "used for deploying assets to cloudflare"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.2.3",
+    "@biomejs/biome": "2.6.12",
     "@solidjs/testing-library": "^0.8.10",
-    "@tanstack/solid-query-devtools": "^5.72.2",
-    "@types/bun": "^1.2.9",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/solid-query-devtools": "^5.108.10",
+    "@types/bun": "^1.5.0",
     "@types/geojson": "^7946.0.16",
-    "@types/leaflet": "^1.9.17",
+    "@types/leaflet": "^1.9.23",
     "@types/mapbox__polyline": "^1.0.5",
-    "@vite-pwa/assets-generator": "^1.0.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
     "@vitest/browser-playwright": "^5.1.2",
-    "autoprefixer": "^10.4.21",
-    "jsdom": "^26.0.0",
-    "lefthook": "^1.11.8",
-    "playwright": "^1.51.1",
-    "postcss": "^8.5.3",
-    "solid-devtools": "^0.34.0",
-    "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3",
-    "vite": "^6.4.6",
-    "vite-plugin-pwa": "^0.21.2",
-    "vite-plugin-solid": "^2.11.6",
+    "lefthook": "^2.3.3",
+    "playwright": "^1.66.1",
+    "solid-devtools": "^0.34.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.2",
-    "wrangler": "^4.9.1"
+    "wrangler": "^4.177.0"
   },
   "//dependencies": {
     "@mapbox/polyline": "display series of map coordinates as a line",
@@ -77,17 +73,17 @@
   },
   "dependencies": {
     "@mapbox/polyline": "^1.2.1",
-    "@sentry/solid": "^9.12.0",
-    "@sentry/vite-plugin": "^3.3.1",
+    "@sentry/solid": "^11.29.0",
+    "@sentry/vite-plugin": "^11.29.0",
     "@solid-primitives/state-machine": "^0.1.0",
-    "@solidjs/router": "^0.15.3",
-    "@tanstack/solid-query": "^5.72.2",
+    "@solidjs/router": "^1.0.3",
+    "@tanstack/solid-query": "^5.108.10",
     "clsx": "^2.1.1",
-    "dayjs": "^1.11.13",
-    "hls.js": "1.5.20",
+    "dayjs": "^1.11.23",
+    "hls.js": "1.7.5",
     "leaflet": "^1.9.4",
     "qr-scanner": "^1.4.2",
-    "solid-js": "^1.9.5"
+    "solid-js": "^1.9.21"
   },
   "engines": {
     "node": ">=20.11.0"
@@ -103,6 +99,7 @@
     "color": "npm:@unabandoned/color@^5.2.0",
     "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
     "color-string": "npm:@unabandoned/color-string@^2.3.0",
-    "debug": "npm:@unabandoned/debug@^5.0.0"
+    "debug": "npm:@unabandoned/debug@^5.0.0",
+    "parse5": "^8.1.1"
   }
 }

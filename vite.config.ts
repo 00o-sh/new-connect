@@ -1,15 +1,17 @@
 import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import solid from 'vite-plugin-solid'
 import devtools from 'solid-devtools/vite'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // noinspection ES6PreferShortImport
-import { Icons } from './src/components/material/Icon'
+import { Icons } from './src/components/material/icons.ts'
 
 export default defineConfig({
   plugins: [
     devtools(),
+    tailwindcss(),
     solid({
       ssr: false,
     }),

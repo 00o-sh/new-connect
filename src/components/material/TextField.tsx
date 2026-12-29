@@ -95,7 +95,7 @@ const TextField: Component<TextFieldProps> = (props) => {
           <input
             {...inputProps}
             class={clsx(
-              'w-full bg-transparent outline-none px-4 py-4 text-body-lg z-10',
+              'w-full bg-transparent outline-hidden px-4 py-4 text-body-lg z-10',
               'select-text selection:bg-primary-container',
               getStateStyle().input,
               props.label && labelFloating() && 'pt-6 pb-2',

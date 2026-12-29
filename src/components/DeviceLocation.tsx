@@ -8,7 +8,7 @@ import Button from './material/Button'
 
 import { getDeviceLocation } from '~/api/devices'
 import Card from '~/components/material/Card'
-import type { IconName } from '~/components/material/Icon'
+import type { IconName } from '~/components/material/icons'
 import IconButton from '~/components/material/IconButton'
 import { getTileUrl } from '~/map'
 import { getFullAddress } from '~/map/geocode'
@@ -182,14 +182,14 @@ const DeviceLocation: VoidComponent<DeviceLocationProps> = (props) => {
       </Show>
 
       <Show when={locationData.loading}>
-        <div class="absolute left-1/2 top-1/2 z-[5000] flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-surface-variant px-4 py-2 shadow">
+        <div class="absolute left-1/2 top-1/2 z-[5000] flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-surface-variant px-4 py-2 shadow-sm">
           <div class="mr-2 size-4 animate-spin rounded-full border-2 border-on-surface-variant border-t-transparent" />
           <span class="text-sm">Locating...</span>
         </div>
       </Show>
 
       <Show when={(locationData.error as Error)?.message}>
-        <div class="absolute left-1/2 top-1/2 z-[5000] flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-surface-variant px-4 py-2 shadow">
+        <div class="absolute left-1/2 top-1/2 z-[5000] flex -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-surface-variant px-4 py-2 shadow-sm">
           <Icon class="mr-2" name="error" size="20" />
           <span class="text-sm">{(locationData.error as Error).message}</span>
         </div>
