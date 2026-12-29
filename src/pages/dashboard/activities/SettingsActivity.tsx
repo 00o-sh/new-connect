@@ -370,7 +370,7 @@ const PrimeManage: VoidComponent<{ dongleId: string }> = (props) => {
 
       <Show when={cancelDialog()}>
         <div
-          class="bg-scrim/10 fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm"
+          class="bg-scrim/10 fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs"
           onClick={() => setCancelDialog(false)}
         >
           <div class="flex size-full flex-col gap-4 bg-surface-container p-6 sm:h-auto sm:max-w-lg sm:rounded-lg sm:shadow-lg">

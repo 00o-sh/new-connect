@@ -196,7 +196,7 @@ const RouteVideoPlayer: VoidComponent<RouteVideoPlayerProps> = (props) => {
       {/* Controls overlay */}
       <div class="absolute inset-0 flex items-end" ref={controls}>
         {/* Controls background gradient */}
-        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent" />
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/50 to-transparent" />
 
         {/* Controls container */}
         <div class="relative flex w-full items-center gap-3 pb-3 px-2">

@@ -3,7 +3,8 @@ import { splitProps } from 'solid-js'
 import clsx from 'clsx'
 
 import ButtonBase, { type ButtonBaseProps } from './ButtonBase'
-import Icon, { type IconName, type IconProps } from '~/components/material/Icon'
+import Icon, { type IconProps } from '~/components/material/Icon'
+import type { IconName } from '~/components/material/icons'
 
 type IconButtonProps = ButtonBaseProps & {
   name: IconName

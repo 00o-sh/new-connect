@@ -2,7 +2,8 @@ import { createEffect, createMemo, For, Match, Show, Switch, type VoidComponent 
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/solid-query'
 import { createStore, reconcile } from 'solid-js/store'
 import LinearProgress from './material/LinearProgress'
-import Icon, { type IconName } from './material/Icon'
+import Icon from './material/Icon'
+import type { IconName } from './material/icons'
 import IconButton from './material/IconButton'
 import StatisticBar from './StatisticBar'
 import Button from '~/components/material/Button'
@@ -67,12 +68,12 @@ const UploadQueueRow: VoidComponent<{ cancel: (ids: string[]) => void; item: Upl
     <div class="flex flex-col">
       <div class="flex items-center justify-between flex-wrap mb-1 gap-x-4 min-w-0">
         <div class="flex items-center min-w-0 flex-1">
-          <Icon class="text-on-surface-variant flex-shrink-0 mr-2" name={item().isFirehose ? 'local_fire_department' : 'person'} />
+          <Icon class="text-on-surface-variant shrink-0 mr-2" name={item().isFirehose ? 'local_fire_department' : 'person'} />
           <div class="flex min-w-0 gap-1">
             <span class="text-xs font-mono truncate text-on-surface">{`${item().route}/${item().segment} ${item().filename}`}</span>
           </div>
         </div>
-        <div class="flex items-center gap-0.5 flex-shrink-0 justify-end">
+        <div class="flex items-center gap-0.5 shrink-0 justify-end">
           <Show when={!item().id || item().progress !== 0} fallback={<IconButton size="20" name="close" onClick={cancel} />}>
             <span class="text-xs font-mono whitespace-nowrap pr-[0.5rem]">
               {item().id ? `${Math.round(item().progress * 100)}%` : 'Offline'}

@@ -16,11 +16,14 @@ jobs:
     outputs:
       outdated: ${{ steps.status.outputs.outdated }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
+          # needed for forks on pull_request_target; the PR's code is only counted here, never run
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
       - name: Check whether branch is up-to-date
         id: status
         run: |
@@ -47,20 +50,23 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Checkout code from PR branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr
+          # needed for forks on pull_request_target; the PR's code is only counted here, never run
+          allow-unsafe-pr-checkout: true
+          persist-credentials: false
       - name: Checkout code from commaai master
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: base
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - name: Create line count diff
         run: bun ./base/src/ci/check_lines.ts ./base/src ./pr/src > diff.txt
       - name: Comment diff
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           file-path: ./diff.txt
           comment-tag: diff
@@ -76,7 +82,7 @@ jobs:
     timeout-minutes: 1
     steps:
       - name: Comment rebase
-        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b
+        uses: thollander/actions-comment-pull-request@24bffb9b452ba05a4f3f77933840a6a841d1b32b # v3.0.1
         with:
           message: This branch is behind commaai/master. The line count diff bot is disabled.
           comment-tag: diff

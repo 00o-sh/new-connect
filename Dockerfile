@@ -2,7 +2,7 @@
 # check=skip=SecretsUsedInArgOrEnv;error=true
 
 # *** build app ***
-FROM oven/bun:1.2.9-alpine AS build
+FROM oven/bun:1.5.0-alpine AS build
 WORKDIR /app
 ADD . ./
 RUN bun install --frozen-lockfile
@@ -20,7 +20,7 @@ ENV SENTRY_RELEASE=$SENTRY_RELEASE
 RUN bun run build
 
 # *** final image ***
-FROM nginx:1.24
+FROM nginx:1.30
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
